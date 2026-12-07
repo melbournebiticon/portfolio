@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { FiMenu, FiX, FiDownload, FiMail, FiArrowUpRight } from 'react-icons/fi'
+import { FiMenu, FiX, FiFileText, FiMail, FiArrowUpRight } from 'react-icons/fi'
 import ThemeToggle from './ui/ThemeToggle'
 import { profile } from '../data/portfolio'
 
@@ -84,11 +84,12 @@ export default function Sidebar() {
         <div className="mt-6 border-t border-zinc-200 pt-5 dark:border-zinc-800/80">
           <a
             href={profile.resume}
-            download
+            target="_blank"
+            rel="noreferrer"
             className="flex items-center justify-between rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition hover:border-emerald-500/50 hover:text-emerald-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-emerald-500/40 dark:hover:text-emerald-400"
           >
             <span className="inline-flex items-center gap-2">
-              <FiDownload className="h-3.5 w-3.5" /> Resume PDF
+              <FiFileText className="h-3.5 w-3.5" /> Resume PDF
             </span>
             <FiArrowUpRight className="h-3.5 w-3.5 opacity-60" />
           </a>

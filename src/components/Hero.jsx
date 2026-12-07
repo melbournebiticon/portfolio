@@ -1,4 +1,4 @@
-import { FiArrowUpRight, FiDownload, FiMapPin, FiCode, FiDatabase, FiTerminal } from 'react-icons/fi'
+import { FiArrowUpRight, FiMapPin, FiCode, FiDatabase, FiTerminal } from 'react-icons/fi'
 import { profile } from '../data/portfolio'
 
 const Pill = ({ icon: Icon, children }) => (
@@ -21,7 +21,7 @@ export default function Hero() {
     socials.github && { label: 'github', href: socials.github },
     socials.linkedin && { label: 'linkedin', href: socials.linkedin },
     { label: 'email', href: `mailto:${email}` },
-    { label: 'resume.pdf', href: resume, download: true },
+    { label: 'resume.pdf', href: resume, external: true },
   ].filter(Boolean)
 
   return (
@@ -63,20 +63,21 @@ export default function Hero() {
 
           {/* Compact inline links */}
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
-            {socialLinks.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                download={l.download}
-                target={l.href.startsWith('http') ? '_blank' : undefined}
-                rel={l.href.startsWith('http') ? 'noreferrer' : undefined}
-                className="inline-flex items-center gap-1 text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
-              >
-                {l.download ? <FiDownload className="h-3 w-3" /> : null}
-                <span>{l.label}</span>
-                {!l.download && <FiArrowUpRight className="h-3 w-3 opacity-60" />}
-              </a>
-            ))}
+            {socialLinks.map((l) => {
+              const isNewTab = l.external || l.href.startsWith('http')
+              return (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target={isNewTab ? '_blank' : undefined}
+                  rel={isNewTab ? 'noreferrer' : undefined}
+                  className="inline-flex items-center gap-1 text-zinc-600 transition hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+                >
+                  <span>{l.label}</span>
+                  <FiArrowUpRight className="h-3 w-3 opacity-60" />
+                </a>
+              )
+            })}
           </div>
         </div>
       </div>

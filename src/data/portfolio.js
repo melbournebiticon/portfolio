@@ -87,6 +87,21 @@ export const projects = [
     github: '', // ilagay kung public ang repo
     live: '',
   },
+  {
+    title: 'Robotics Assembly & Arduino Programming',
+    subtitle: 'Rethink Robotics Bootcamp · Hardware & Embedded Control (2025–2026)',
+    description:
+      'Constructed and programmed a compact robotic vehicle prototype, integrating electronic modules, sensors, and automated movement sequences.',
+    highlights: [
+      'Wired and assembled core electronic modules and sensors for a compact robotic vehicle prototype.',
+      'Wrote and uploaded Arduino sketches to govern motor actuation, steering, and automated movement sequences.',
+      'Conducted iterative hardware-software testing and diagnostics to ensure reliable responsiveness and smooth operation.',
+    ],
+    image: '/images/project-placeholder.svg',
+    tech: ['Arduino', 'C/C++', 'Embedded Systems', 'Sensors'],
+    github: '',
+    live: '',
+  },
 ]
 
 // Trainings & seminars mula sa resume. Puwede ring magdagdag ng online certs dito (may "link").
